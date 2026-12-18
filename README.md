@@ -1,10 +1,5 @@
 # OpenCore EFI for the Thinkpad X390
 
-Not working:
-- Bluetooth (not needed)
-- Ethernet (not needed)
-- Hibernation
-- [Analog audio](https://dortania.github.io/OpenCore-Install-Guide/extras/tahoe.html#analog-audio)
-  - My USB-C headphones seem to be working just fine via digital audio, even without AppleALCU for some reason.
+Only macOS 26 Tahoe is supported. Bluetooth and ethernet are not working, and you'll probably need to install [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware), [BlueToolFixup](https://github.com/acidanthera/BrcmPatchRAM) and [IntelMausi](https://github.com/acidanthera/IntelMausi) to make them work. Hibernation/Suspension is not tested and may not work. WiFi works OOTB even in the installer thanks to [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm), which doesn't require [HeliPort](https://github.com/OpenIntelWireless/HeliPort).
 
-Wi-Fi is working as long as you install [HeliPort](https://github.com/OpenIntelWireless/HeliPort) after installation. During installation you may use USB tethering to connect to the internet.
+SMBIOS is set to `MacBookPro15,2`, the closest model available to the X390. It is unsupported on Tahoe, hence the inclusion of the `-no_compat_check` and `revpatch=sbvmm` kernel arguments along with [RestrictEvents](https://github.com/acidanthera/RestrictEvents). SSDTs are generated using [SSDTTime](https://github.com/corpnewt/ssdttime), and the ports have been mapped with [USBToolBox](https://github.com/USBToolBox/tool). The iGPU (`UHD 620`) has been spoofed as `Iris Plus 655` so that hardware acceleration and all that good stuff would work. Finally, the layout ID has been set to `11` via the kernel arguments, which is one of the supported IDs for the `ALC257` codec.
